@@ -33,6 +33,7 @@ if ( post_password_required() ) {
 
 			<ol class="comment-list">
 				<?php
+				add_filter( 'get_comment_author_link', 'skeleton_blog_author_badge', 10, 3 );
 				wp_list_comments(
 					array(
 						'style'       => 'ol',
@@ -40,6 +41,7 @@ if ( post_password_required() ) {
 						'avatar_size' => 48,
 					)
 				);
+				remove_filter( 'get_comment_author_link', 'skeleton_blog_author_badge', 10 );
 				?>
 			</ol>
 

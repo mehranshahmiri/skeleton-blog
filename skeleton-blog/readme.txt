@@ -1,12 +1,12 @@
 === Skeleton Blog ===
 Contributors: mehranshahmiri
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
-Tags: blog, one-column, two-columns, right-sidebar, custom-background, custom-colors, custom-header, custom-logo, custom-menu, editor-style, featured-images, footer-widgets, full-width-template, post-formats, sticky-post, theme-options, threaded-comments, translation-ready, accessibility-ready, block-styles, wide-blocks
+Tags: blog, one-column, two-columns, right-sidebar, custom-background, custom-colors, custom-header, custom-logo, custom-menu, editor-style, featured-images, footer-widgets, full-width-template, post-formats, sticky-post, theme-options, threaded-comments, translation-ready, block-styles, wide-blocks
 
 A free, open source blog theme built on Skeleton (http://getskeleton.com/). Light, fast and readable, with no JavaScript and no external requests.
 
@@ -26,7 +26,7 @@ Skeleton Blog is a small, clean blog theme made by Mehran Shahmiri. It is built 
 * Single post, page, archive, search and 404 templates
 * Threaded comments, post navigation, author box
 * Footer menu and a footer widget area
-* Custom logo, translation ready, accessibility ready (skip link, focus styles, ARIA labels)
+* Custom logo, translation ready, with a skip link, visible focus styles and ARIA labels
 * Block editor support with matching editor styles
 * The Raleway font is bundled, so the theme makes no requests to third parties
 * No JavaScript of its own
@@ -57,8 +57,8 @@ Skeleton Blog, Copyright 2026 Mehran Shahmiri. Distributed under the GNU General
 Bundled resources:
 
 * Skeleton CSS (css/skeleton.css), Copyright 2014 Dave Gamache, MIT License. http://getskeleton.com/ . This theme is built on Skeleton and its look is inspired by the getskeleton.com design. License text: css/skeleton-license.txt
-* normalize.css (css/normalize.css), Copyright Nicolas Gallagher and Jonathan Neal, MIT License.
-* Raleway font (assets/fonts), Copyright The Raleway Project Authors, SIL Open Font License 1.1.
+* normalize.css v3.0.2 (css/normalize.css), Copyright Nicolas Gallagher and Jonathan Neal, MIT License. Source: https://github.com/necolas/normalize.css/tree/3.0.2
+* Raleway font (assets/fonts), Copyright 2010 The Raleway Project Authors, SIL Open Font License 1.1 (assets/fonts/OFL.txt). Source: https://fonts.google.com/specimen/Raleway (latin and latin-ext WOFF2 files as served by Google Fonts); project: https://github.com/impallari/Raleway
 
 == Resources ==
 
@@ -69,6 +69,16 @@ Bundled resources:
 * Everything else is original code under the GPL v2 or later.
 
 == Changelog ==
+
+= 1.1.1 =
+* Theme review: removed the accessibility-ready tag; footer credit no longer links to a third-party site.
+* The "Author" label on comments is translatable.
+* Visible focus outline on buttons and fields; corrected heading order.
+* A page template chosen for the static front page is now used, and the latest posts section can be turned off.
+* Navigation bar is no longer sticky on small screens.
+* Wide and full width blocks now work in the single column layout.
+* Editor colours match the front end. Added font source and license text.
+* Author URI is now https://mehranshahmiri.com and the footer credit links to it.
 
 = 1.1.0 =
 * Accessibility: AA contrast for links, buttons and muted text; the accent picker adjusts link and button text colours automatically.

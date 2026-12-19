@@ -15,10 +15,20 @@ if ( 'posts' === get_option( 'show_on_front' ) ) {
 	return;
 }
 
+// A page template chosen for the static front page wins over this file.
+$skeleton_blog_template = get_page_template_slug( get_queried_object_id() );
+if ( $skeleton_blog_template && locate_template( $skeleton_blog_template ) ) {
+	include locate_template( $skeleton_blog_template );
+	return;
+}
+
 get_header();
 ?>
 
 <main id="primary" class="site-main">
+	<?php if ( ! skeleton_blog_show_hero() ) : ?>
+		<h1 class="screen-reader-text"><?php single_post_title(); ?></h1>
+	<?php endif; ?>
 	<?php
 	while ( have_posts() ) :
 		the_post();
@@ -38,6 +48,7 @@ get_header();
 
 	$skeleton_blog_latest = new WP_Query(
 		array(
+			'post__in'            => skeleton_blog_get( 'show_latest', true ) ? array() : array( 0 ),
 			'posts_per_page'      => 3,
 			'ignore_sticky_posts' => true,
 			'no_found_rows'       => true,

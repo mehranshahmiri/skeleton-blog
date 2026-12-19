@@ -3,15 +3,15 @@ Theme Name: Skeleton Blog
 Theme URI: https://github.com/mehranshahmiri/skeleton-blog
 Description: A free, open source blog theme built on Skeleton (getskeleton.com). Light, fast and readable: a centered hero, a thin sticky navigation bar, clean post lists with featured images, and generous whitespace. No JavaScript required. Supports the Customizer, menus, widgets, threaded comments and the block editor.
 Author: Mehran Shahmiri
-Author URI: https://github.com/mehranshahmiri
-Version: 1.1.0
+Author URI: https://mehranshahmiri.com
+Version: 1.1.1
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: skeleton-blog
-Tags: blog, one-column, two-columns, right-sidebar, custom-background, custom-colors, custom-header, custom-logo, custom-menu, editor-style, featured-images, footer-widgets, full-width-template, post-formats, sticky-post, theme-options, threaded-comments, translation-ready, accessibility-ready, block-styles, wide-blocks
+Tags: blog, one-column, two-columns, right-sidebar, custom-background, custom-colors, custom-header, custom-logo, custom-menu, editor-style, featured-images, footer-widgets, full-width-template, post-formats, sticky-post, theme-options, threaded-comments, translation-ready, block-styles, wide-blocks
 
 Skeleton Blog, Copyright 2026 Mehran Shahmiri.
 Skeleton Blog is distributed under the terms of the GNU GPL v2 or later.
@@ -75,7 +75,7 @@ a{text-underline-offset:.15em}
 .sub-menu li{margin:0}
 .sub-menu a{display:block;padding:.7rem 1.4rem;font-size:11px;font-weight:600;letter-spacing:.15rem;text-transform:uppercase;text-decoration:none;color:var(--sb-text);line-height:1.6}
 .sub-menu a:hover{color:var(--sb-link)}
-@media (max-width:549px){.navbar-inner{justify-content:center;text-align:center}.navbar-item{margin:0 .9rem}.navbar-link{line-height:4.4rem}}
+@media (max-width:549px){.navbar{position:static}.navbar-inner{justify-content:center;text-align:center}.navbar-item{margin:0 .9rem}.navbar-link{line-height:4.4rem}}
 
 /* ---------------------------------------------------------------- Hero + headers */
 .header{margin-top:6rem;text-align:center}
@@ -91,9 +91,10 @@ a{text-underline-offset:.15em}
 /* ---------------------------------------------------------------- Post list */
 .post .thumb{display:block;border:1px solid var(--sb-border);border-radius:6px;width:100%;margin-bottom:2rem}
 .post .meta,.meta{color:var(--sb-muted);font-size:1.2rem;letter-spacing:.1rem;text-transform:uppercase}
-.post h4{margin-bottom:1rem}
-.post h4 a{color:var(--sb-text);text-decoration:none}
-.post h4 a:hover{color:var(--sb-link)}
+.post .entry-title{font-size:2.4rem;line-height:1.35;letter-spacing:-.08rem;margin-bottom:1rem}
+@media (min-width:550px){.post .entry-title{font-size:3rem}}
+.post .entry-title a{color:var(--sb-text);text-decoration:none}
+.post .entry-title a:hover{color:var(--sb-link)}
 .post p{margin-bottom:1.6rem}
 .sticky .meta::before{content:"\2605\00a0";color:var(--sb-link)}
 @media (min-width:550px){.post .thumb{margin-bottom:0}}
@@ -133,6 +134,9 @@ a.page-numbers:hover{color:var(--sb-text);border-color:var(--sb-muted)}
 .alignright{float:right;margin:.5rem 0 1.5rem 2rem}
 .aligncenter{display:block;margin-left:auto;margin-right:auto}
 .alignwide,.alignfull{margin-left:0;margin-right:0}
+html{overflow-x:clip}
+.no-sidebar .entry-content>.alignwide{width:min(1100px,100vw - 4rem);max-width:none;margin-left:calc(50% - min(1100px,100vw - 4rem) / 2)}
+.no-sidebar .entry-content>.alignfull{width:100vw;max-width:none;margin-left:calc(50% - 50vw)}
 .wp-caption{max-width:100%}
 .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:2.2rem}
 .gallery-item{margin:0}
@@ -144,7 +148,7 @@ a.page-numbers:hover{color:var(--sb-text);border-color:var(--sb-muted)}
 .entry-footer{margin-top:3rem}
 .author-box{border-top:1px solid var(--sb-border);margin-top:4rem;padding-top:3rem;display:flex;gap:2rem;align-items:flex-start}
 .author-box .avatar{border-radius:50%;flex:none}
-.author-box h5{margin-bottom:.4rem;font-size:1.8rem}
+.author-box .author-name{margin-bottom:.4rem;font-size:1.8rem;line-height:1.5;letter-spacing:-.05rem}
 .author-box p{font-size:1.5rem;margin-bottom:0;color:var(--sb-soft)}
 
 /* ---------------------------------------------------------------- Comments */
@@ -161,7 +165,7 @@ a.page-numbers:hover{color:var(--sb-text);border-color:var(--sb-muted)}
 .comment-form-cookies-consent{display:flex;gap:1rem;align-items:center}
 .comment-form-cookies-consent label{margin:0;font-weight:400;font-size:1.4rem}
 .comment-notes,.logged-in-as{font-size:1.4rem;color:var(--sb-muted)}
-.bypostauthor>.comment-body .fn::after{content:"Author";margin-left:.8rem;padding:.1rem .6rem;border:1px solid var(--sb-accent);border-radius:3px;font-size:1rem;font-weight:600;letter-spacing:.1rem;text-transform:uppercase;color:var(--sb-link);vertical-align:middle}
+.post-author-badge{margin-left:.8rem;padding:.1rem .6rem;border:1px solid var(--sb-accent);border-radius:3px;font-size:1rem;font-weight:600;letter-spacing:.1rem;text-transform:uppercase;color:var(--sb-link);vertical-align:middle}
 
 /* ---------------------------------------------------------------- Search + widgets + footer */
 .search-form{margin-bottom:0}
@@ -183,7 +187,7 @@ a.page-numbers:hover{color:var(--sb-text);border-color:var(--sb-muted)}
 .error-404 .big{font-size:9rem;font-weight:300;line-height:1;color:var(--sb-input-border);margin-bottom:1rem}
 
 /* ---------------------------------------------------------------- Fixes: long words, heading scale, blocks, small screens */
-.entry-content,.post,.post h4,.header .title,.comment-content,.widget{overflow-wrap:anywhere}
+.entry-content,.post,.post .entry-title,.header .title,.comment-content,.widget{overflow-wrap:anywhere}
 .entry-content h4{font-size:1.9rem;margin-top:2.6rem}
 .entry-content h5{font-size:1.6rem}
 .entry-content h6{font-size:1.4rem}
@@ -215,7 +219,7 @@ a.page-numbers:hover{color:var(--sb-text);border-color:var(--sb-muted)}
 .entry-footer{margin-top:3.5rem}
 .entry-footer p{margin-bottom:.8rem}
 .author-box{margin:3.5rem 0 0;padding:3rem 0}
-.author-box h5{margin-top:.2rem}
+.author-box .author-name{margin-top:.2rem}
 .post-navigation{margin:0;padding:3rem 0 5rem;border-top:1px solid var(--sb-border)}
 .post-navigation a:hover .nav-title{color:var(--sb-link)}
 .comments-area .docs-header{margin-bottom:2rem}
@@ -273,7 +277,7 @@ a.page-numbers:hover{color:var(--sb-text);border-color:var(--sb-muted)}
 .social-menu a{color:var(--sb-muted)}
 
 /* ---------------------------------------------------------------- Post formats */
-.format-aside .post h4,.format-status h4{font-size:2rem}
+.format-aside.post .entry-title,.format-status.post .entry-title{font-size:2rem}
 .format-quote .entry-content,.format-quote .post p{font-style:italic}
 .format-quote.post p{border-left:3px solid var(--sb-accent);padding-left:2rem}
 .format-link .entry-content>p:first-child a{font-weight:600}

@@ -53,11 +53,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<p>
 				<?php
 				printf(
-					/* translators: 1: theme name, 2: author name, 3: link to Skeleton (getskeleton.com). */
+					/* translators: 1: theme name, 2: author name, 3: name of the Skeleton CSS boilerplate. */
 					esc_html__( '%1$s theme by %2$s, free and open source. Built on %3$s by Dave Gamache.', 'skeleton-blog' ),
 					'<strong>Skeleton Blog</strong>',
-					'Mehran Shahmiri',
-					'<a href="' . esc_url( 'http://getskeleton.com/' ) . '" rel="noopener">Skeleton</a>'
+					'<a href="' . esc_url( 'https://mehranshahmiri.com' ) . '">Mehran Shahmiri</a>',
+					'Skeleton'
 				);
 				?>
 			</p>

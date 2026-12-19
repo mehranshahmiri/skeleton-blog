@@ -78,7 +78,7 @@ get_header();
 					<div class="author-box">
 						<?php echo get_avatar( get_the_author_meta( 'ID' ), 72 ); ?>
 						<div>
-							<h5><?php the_author(); ?></h5>
+							<h2 class="author-name"><?php the_author(); ?></h2>
 							<p><?php echo esc_html( get_the_author_meta( 'description' ) ); ?></p>
 						</div>
 					</div>

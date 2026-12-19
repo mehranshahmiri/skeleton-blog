@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SKELETON_BLOG_VERSION', '1.1.0' );
+define( 'SKELETON_BLOG_VERSION', '1.1.1' );
 
 /**
  * Theme setup.
@@ -226,6 +226,22 @@ function skeleton_blog_comment_form_defaults( $defaults ) {
 add_filter( 'comment_form_defaults', 'skeleton_blog_comment_form_defaults' );
 
 /**
+ * Label the post author's own comments. Hooked only while the comment list prints.
+ *
+ * @param string $link       Comment author link.
+ * @param string $author     Comment author name.
+ * @param string $comment_id Comment ID.
+ * @return string
+ */
+function skeleton_blog_author_badge( $link, $author, $comment_id ) {
+	$comment = get_comment( $comment_id );
+	if ( $comment && (int) $comment->user_id > 0 && (int) get_post_field( 'post_author', (int) $comment->comment_post_ID ) === (int) $comment->user_id ) {
+		$link .= ' <span class="post-author-badge">' . esc_html__( 'Author', 'skeleton-blog' ) . '</span>';
+	}
+	return $link;
+}
+
+/**
  * Theme helpers.
  */
 
@@ -308,6 +324,22 @@ function skeleton_blog_customize_register( $wp_customize ) {
 		'skeleton_blog_show_hero',
 		array(
 			'label'   => esc_html__( 'Show the hero on the home page', 'skeleton-blog' ),
+			'section' => 'skeleton_blog_options',
+			'type'    => 'checkbox',
+		)
+	);
+
+	$wp_customize->add_setting(
+		'skeleton_blog_show_latest',
+		array(
+			'default'           => true,
+			'sanitize_callback' => 'skeleton_blog_sanitize_checkbox',
+		)
+	);
+	$wp_customize->add_control(
+		'skeleton_blog_show_latest',
+		array(
+			'label'   => esc_html__( 'Show latest posts on a static front page', 'skeleton-blog' ),
 			'section' => 'skeleton_blog_options',
 			'type'    => 'checkbox',
 		)

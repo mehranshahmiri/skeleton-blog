@@ -22,6 +22,8 @@ get_header();
 				<header class="header small"><h1 class="title"><?php single_post_title(); ?></h1></header>
 			</div>
 			<div class="hero-spacer"></div>
+		<?php else : ?>
+			<h1 class="screen-reader-text"><?php bloginfo( 'name' ); ?></h1>
 		<?php endif; ?>
 
 		<?php

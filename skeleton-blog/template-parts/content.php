@@ -33,7 +33,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<?php if ( 'post' === get_post_type() ) : ?>
 					<?php skeleton_blog_meta_line(); ?>
 				<?php endif; ?>
-				<?php the_title( '<h4><a href="' . esc_url( get_permalink() ) . '" rel="bookmark">', '</a></h4>' ); ?>
+				<?php the_title( '<h2 class="entry-title"><a href="' . esc_url( get_permalink() ) . '" rel="bookmark">', '</a></h2>' ); ?>
 				<?php the_excerpt(); ?>
 				<a class="button" href="<?php the_permalink(); ?>">
 					<?php esc_html_e( 'Read', 'skeleton-blog' ); ?>
